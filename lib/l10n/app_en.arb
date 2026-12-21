@@ -69,6 +69,7 @@
   "itemEditScreen_descriptionHint": "Write a description ...",
   "itemEditScreen_delete": "Delete item",
   "itemEditScreen_availableUntil": "Available until",
+  "itemEditScreen_availableUntilClear": "No end date",
   "myAreaScreen_myItems": "My items",
   "myAreaScreen_myCommunities": "My communities",
   "myAreaScreen_createCommunity": "Create new community",
@@ -99,5 +100,70 @@
   "notification_bookingDeclined": "Booking declined",
   "notification_bookingCancelled": "Booking cancelled",
   "notification_bookingReturned": "Item returned",
-  "notification_itemBooked": "Your item was booked"
+  "notification_itemBooked": "Your item was booked",
+  "availability_title": "Lending windows",
+  "availability_hint": "Leave this empty to allow bookings on any day. A booking has to fit inside one window, and a window cannot wrap from the end of the week to the start.",
+  "availability_add": "Add window",
+  "availability_remove": "Remove",
+  "availability_from": "From",
+  "availability_to": "To",
+  "availability_timeInvalid": "Window {row} has no valid time.",
+  "availability_dayInvalid": "Window {row} has no valid day.",
+  "availability_invertedWeek": "Window {row} ends earlier in the week than it starts. A window cannot wrap from Friday to Monday.",
+  "availability_emptyWindow": "Window {row} starts and ends at the same moment, so nothing can be booked in it.",
+  "availability_endsBeforeStart": "Window {row} ends before it starts on that day.",
+  "availability_overlaps": "Window {a} and window {b} touch or overlap. Leave a gap between them.",
+  "@availability_timeInvalid": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@availability_dayInvalid": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@availability_invertedWeek": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@availability_emptyWindow": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@availability_endsBeforeStart": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "@availability_overlaps": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "availability_dayMon": "Mon",
+  "availability_dayTue": "Tue",
+  "availability_dayWed": "Wed",
+  "availability_dayThu": "Thu",
+  "availability_dayFri": "Fri",
+  "availability_daySat": "Sat",
+  "availability_daySun": "Sun"
 }
+

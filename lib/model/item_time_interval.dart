@@ -6,10 +6,12 @@
 /// `startDayOfWeek` and `endDayOfWeek` are `java.time.DayOfWeek` values — **1 = Monday … 7 = Sunday** — and the
 /// two times are `OffsetTime` text, which is why they are strings and not [DateTime].
 ///
-/// Nothing in this class parses, reformats or normalises anything, deliberately. The app has no availability
-/// editor (that is plan 2d), so its whole job is to carry the owner's windows through a read and hand the
-/// identical ones back on save: `PATCH /api/user/item/{uuid}` replaces the column from the request body, so a
-/// window that comes back changed, or not at all, is a window erased.
+/// Nothing in this class parses, reformats or normalises anything, deliberately: it is the wire shape and
+/// nothing else. The editing lives beside it — `widget/item/availability_editor.dart` for the rows and
+/// `model/availability_rules.dart` for the times and the rules, which is `frontend-nextjs/app/lib/availability.ts`
+/// translated. This class's job is still to carry the owner's windows through a read and hand the identical
+/// ones back on save: `PATCH /api/user/item/{uuid}` replaces the column from the request body, so a window
+/// that comes back changed, or not at all, is a window erased.
 ///
 /// Two measured limits on that promise, both from the packaged artifact on 2026-11-24:
 ///

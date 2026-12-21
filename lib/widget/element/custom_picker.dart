@@ -3,22 +3,42 @@ import 'package:flutter/material.dart';
 
 typedef PickerIndexCallback = void Function(int index);
 
+/// A dropdown over a list of labels, reporting the *index* chosen.
+///
+/// [initialIndex] exists because the availability editor shows windows the item already has: a picker that
+/// can only ever start on its first value would display the wrong day or minute for every stored row, and the
+/// owner would save what they were shown rather than what they had. Give it a value-derived `key` as well and
+/// the selection re-seeds when the value changes — the base class already took a key and dropped it, which is
+/// why the editor's pickers have one.
+///
+/// A list with nothing in it, or an index outside it, renders nothing instead of throwing.
+///
+/// `DropdownButton(value: _values[_selectedIndex])` raises a `RangeError` on an empty list, so the guard is
+/// cheap insurance for the next caller — though it is worth recording that it was not a live bug: the one call
+/// site in `item_edit_screen.dart` builds its picker only when the community page is non-empty. The thing that
+/// *was* missing is [initialIndex]: without it the picker could not display the value it was handed, which an
+/// editor that seeds rows from an item cannot do without.
 class CustomPicker extends StatelessWidget {
   late final List<String> _values;
   late final PickerIndexCallback _onSelect;
+  late final int _initialIndex;
 
-  CustomPicker(List<String> values, PickerIndexCallback onSelect, {super.key}) {
+  CustomPicker(List<String> values, PickerIndexCallback onSelect,
+      {super.key, int initialIndex = 0}) {
     _values = values;
     _onSelect = onSelect;
+    _initialIndex = initialIndex;
   }
 
   @override
   Widget build(BuildContext context) {
     switch (Theme.of(context).platform) {
       case TargetPlatform.iOS:
-        return _CustomCupertinoPicker(_values, _onSelect);
+        return _CustomCupertinoPicker(_values, _onSelect,
+            key: key, initialIndex: _initialIndex);
       default:
-        return _CustomMaterialPicker(_values, _onSelect);
+        return _CustomMaterialPicker(_values, _onSelect,
+            key: key, initialIndex: _initialIndex);
     }
   }
 }
@@ -26,10 +46,13 @@ class CustomPicker extends StatelessWidget {
 class _CustomCupertinoPicker extends StatefulWidget {
   late final List<String> _values;
   late final PickerIndexCallback _onSelect;
+  late final int _initialIndex;
 
-  _CustomCupertinoPicker(List<String> values, PickerIndexCallback onSelect) {
+  _CustomCupertinoPicker(List<String> values, PickerIndexCallback onSelect,
+      {super.key, int initialIndex = 0}) {
     _values = values;
     _onSelect = onSelect;
+    _initialIndex = initialIndex;
   }
 
   @override
@@ -37,7 +60,16 @@ class _CustomCupertinoPicker extends StatefulWidget {
 }
 
 class _CustomCupertinoPickerState extends State<_CustomCupertinoPicker> {
-  int _selectedIndex = 0;
+  late int _selectedIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget._initialIndex;
+  }
+
+  bool get _hasSelection =>
+      _selectedIndex >= 0 && _selectedIndex < widget._values.length;
 
   // This shows a CupertinoModalPopup with a reasonable fixed height which hosts CupertinoPicker.
   void _showDialog(Widget child) {
@@ -62,6 +94,7 @@ class _CustomCupertinoPickerState extends State<_CustomCupertinoPicker> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_hasSelection) return const SizedBox.shrink();
     return DefaultTextStyle(
       style: TextStyle(
         color: CupertinoColors.label.resolveFrom(context),
@@ -73,7 +106,7 @@ class _CustomCupertinoPickerState extends State<_CustomCupertinoPicker> {
           children: <Widget>[
             CupertinoButton(
               padding: EdgeInsets.zero,
-              // Display a CupertinoPicker with list of fruits.
+              // Display a CupertinoPicker with list of values.
               onPressed: () => _showDialog(
                 CupertinoPicker(
                   magnification: 1.22,
@@ -97,7 +130,7 @@ class _CustomCupertinoPickerState extends State<_CustomCupertinoPicker> {
                   }),
                 ),
               ),
-              // This displays the selected fruit name.
+              // This displays the selected value name.
               child: Text(
                 widget._values[_selectedIndex],
                 style: const TextStyle(
@@ -115,10 +148,13 @@ class _CustomCupertinoPickerState extends State<_CustomCupertinoPicker> {
 class _CustomMaterialPicker extends StatefulWidget {
   late final List<String> _values;
   late final PickerIndexCallback _onSelect;
+  late final int _initialIndex;
 
-  _CustomMaterialPicker(List<String> values, PickerIndexCallback onSelect) {
+  _CustomMaterialPicker(List<String> values, PickerIndexCallback onSelect,
+      {super.key, int initialIndex = 0}) {
     _values = values;
     _onSelect = onSelect;
+    _initialIndex = initialIndex;
   }
 
   @override
@@ -126,10 +162,20 @@ class _CustomMaterialPicker extends StatefulWidget {
 }
 
 class _CustomMaterialPickerState extends State<_CustomMaterialPicker> {
-  int _selectedIndex = 0;
+  late int _selectedIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget._initialIndex;
+  }
+
+  bool get _hasSelection =>
+      _selectedIndex >= 0 && _selectedIndex < widget._values.length;
 
   @override
   Widget build(BuildContext context) {
+    if (!_hasSelection) return const SizedBox.shrink();
     return DropdownButton<String>(
       value: widget._values[_selectedIndex],
       icon: const Icon(Icons.arrow_downward),
