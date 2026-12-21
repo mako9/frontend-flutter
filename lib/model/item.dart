@@ -75,7 +75,13 @@ class Item implements ListableModel {
               ?.map((e) => ItemTimeInterval.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-      availableUntil: JsonUtil.parseDateString(json['availableUntil']),
+      // The API answers a UTC instant, and DateTime.parse keeps it in UTC. The owner picked a *day*, so the
+      // app has to read that instant back in the owner's own timezone or the label shows the day before the
+      // one they chose - for every owner east of Greenwich, which is every pilot owner so far. The write path
+      // never drifted (JsonUtil writes the instant's own offset), so this was invisible in the payload and
+      // visible only on screen, and it disagreed with the web's date input, which is always local.
+      availableUntil:
+          JsonUtil.parseDateString(json['availableUntil'])?.toLocal(),
       description: json['description'],
       isOwner: json['isOwner'] ?? false,
       requiresApproval: json['requiresApproval'] ?? true,

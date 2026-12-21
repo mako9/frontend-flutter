@@ -69,6 +69,7 @@
   "itemEditScreen_descriptionHint": "Write a description ...",
   "itemEditScreen_delete": "Delete item",
   "itemEditScreen_availableUntil": "Available until",
+  "itemEditScreen_availableUntilClear": "No end date",
   "myAreaScreen_myItems": "My items",
   "myAreaScreen_myCommunities": "My communities",
   "myAreaScreen_createCommunity": "Create new community",

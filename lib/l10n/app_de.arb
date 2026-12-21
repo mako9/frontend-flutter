@@ -55,6 +55,7 @@
     "itemEditScreen_descriptionHint": "Füge eine Beschreibung hinzu ...",
     "itemEditScreen_delete": "Item löschen",
     "itemEditScreen_availableUntil": "Verfügbar bis",
+    "itemEditScreen_availableUntilClear": "Kein Enddatum",
     "myAreaScreen_myItems": "Meine Items",
     "myAreaScreen_myCommunities": "Meine Communities",
     "myAreaScreen_createCommunity": "Erstelle neue Community",

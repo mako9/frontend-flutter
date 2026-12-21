@@ -72,6 +72,7 @@ class _ItemEditScreenState extends State<_ItemEditScreenStateful> {
   bool _communityTouched = false;
   DateTime? _selectedDate;
   bool _dateTouched = false;
+
   Uint8List? _imageData;
 
   _ItemEditScreenState() {
@@ -127,6 +128,12 @@ class _ItemEditScreenState extends State<_ItemEditScreenStateful> {
             setState(() {
               _item = state.data;
               _imageData = state.data?.imageData;
+              _errorMessage = state.errorMessage;
+              // Seed the form once, from the first response that actually carries the item. The cubit emits
+              // again when the picture arrives - it fires getItem and _getItemImage side by side in its
+              // constructor - and re-running this block on that second emission used to overwrite whatever the
+              // owner had already typed: the description, both switches, the categories, and since plan 2d the
+              // windows they were composing. An image response has nothing to do with any of those.
               if (_item?.description != null) {
                 _descriptionController.text = _item!.description!;
               }
@@ -136,7 +143,6 @@ class _ItemEditScreenState extends State<_ItemEditScreenStateful> {
               _isActive = _item?.isActive ?? true;
               _requiresApproval = _item?.requiresApproval ?? true;
               _drafts = windowsToDraft(_item?.availability ?? const []);
-              _errorMessage = state.errorMessage;
             });
           }),
           BlocListener<CommunityCubit, DataResponse<DataPage<Community>>>(
@@ -322,6 +328,24 @@ class _ItemEditScreenState extends State<_ItemEditScreenStateful> {
                                             _untilDate(_item)) ??
                                         '-')),
                               ]),
+                              // The other half of the control: without this, setting an end date on a phone is
+                              // a one-way door. Past that day every booking is refused, so an owner who cannot
+                              // take the date off has closed their item to the neighbourhood permanently - with
+                              // nothing on screen to explain why. The web has had this button since plan 2d.
+                              if (_untilDate(_item) != null)
+                                Row(children: [
+                                  const Spacer(),
+                                  TextButton(
+                                      key: const Key('available-until-clear'),
+                                      style: TextButton.styleFrom(
+                                          foregroundColor: Colors.brown[300]),
+                                      onPressed: () => setState(() {
+                                            _dateTouched = true;
+                                            _selectedDate = null;
+                                          }),
+                                      child: Text(AppLocalizations.of(context)!
+                                          .itemEditScreen_availableUntilClear)),
+                                ]),
                               const SizedBox(height: 24),
                               AvailabilityEditor(
                                 drafts: _drafts,
