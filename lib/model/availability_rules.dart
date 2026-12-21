@@ -1,6 +1,6 @@
 /// The rules for a set of weekly lending windows, and the only place the app reads or writes their `HH:mm`
 /// times. They are a translation of `frontend-nextjs/app/lib/availability.ts`, which is a translation of
-/// `TimeIntervalModel` in the backend: same codes, same check order, same verdicts, and the 21-case table in
+/// `TimeIntervalModel` in the backend: same codes, same check order, same verdicts, and the 23-case table in
 /// `test/model/availability_rules_test.dart` is the same table as
 /// `frontend-nextjs/app/lib/availability.test.ts`. Two owners, two clients, one item - a set refused on one
 /// and accepted on the other means the owner's restriction silently disappears when they switch phones.

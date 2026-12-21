@@ -73,6 +73,10 @@ class _ItemEditScreenState extends State<_ItemEditScreenStateful> {
   DateTime? _selectedDate;
   bool _dateTouched = false;
 
+  /// Whether the form has been filled from the item yet. The cubit asks for the item and its picture at the
+  /// same moment, so the listener runs more than once before the owner has done anything, and a second run
+  /// must not undo the first.
+  bool _seeded = false;
   Uint8List? _imageData;
 
   _ItemEditScreenState() {
@@ -134,6 +138,8 @@ class _ItemEditScreenState extends State<_ItemEditScreenStateful> {
               // constructor - and re-running this block on that second emission used to overwrite whatever the
               // owner had already typed: the description, both switches, the categories, and since plan 2d the
               // windows they were composing. An image response has nothing to do with any of those.
+              if (_seeded || state.data == null) return;
+              _seeded = true;
               if (_item?.description != null) {
                 _descriptionController.text = _item!.description!;
               }
