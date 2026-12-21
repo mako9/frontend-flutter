@@ -85,5 +85,25 @@
     "notification_bookingDeclined": "Buchung abgelehnt",
     "notification_bookingCancelled": "Buchung storniert",
     "notification_bookingReturned": "Gegenstand zurückgegeben",
-    "notification_itemBooked": "Dein Gegenstand wurde gebucht"
+    "notification_itemBooked": "Dein Gegenstand wurde gebucht",
+    "availability_title": "Ausleihzeiten",
+    "availability_hint": "Leer lassen, um Buchungen an jedem Tag zu erlauben. Eine Buchung muss komplett in ein Zeitfenster passen, und ein Fenster kann nicht von Freitag auf Montag übergreifen.",
+    "availability_add": "Fenster hinzufügen",
+    "availability_remove": "Entfernen",
+    "availability_from": "Von",
+    "availability_to": "Bis",
+    "availability_timeInvalid": "Fenster {row} hat keine gültige Uhrzeit.",
+    "availability_dayInvalid": "Fenster {row} hat keinen gültigen Wochentag.",
+    "availability_invertedWeek": "Fenster {row} endet in der Woche vor seinem Start. Ein Fenster kann nicht von Freitag auf Montag übergreifen.",
+    "availability_emptyWindow": "Fenster {row} startet und endet im selben Moment, gebucht werden kann darin nichts.",
+    "availability_endsBeforeStart": "Fenster {row} endet an diesem Tag vor seinem Start.",
+    "availability_overlaps": "Fenster {a} und Fenster {b} berühren oder überlappen sich. Lass eine Lücke dazwischen.",
+    "availability_dayMon": "Mo",
+    "availability_dayTue": "Di",
+    "availability_dayWed": "Mi",
+    "availability_dayThu": "Do",
+    "availability_dayFri": "Fr",
+    "availability_daySat": "Sa",
+    "availability_daySun": "So"
 }
+
