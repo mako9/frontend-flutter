@@ -18,8 +18,9 @@ void main() {
     expect(find.text('c'), findsOneWidget);
   });
 
-  // item_edit_screen.dart hands this widget List.empty() when the owner is in no community, and
-  // DropdownButton(value: _values[_selectedIndex]) throws a RangeError on an empty list.
+  // Coverage rather than a fixed crash: `item_edit_screen.dart` only builds its community picker when the page
+  // is non-empty, so no owner ever saw this throw. It is guarded because `DropdownButton(value: _values[i])`
+  // throws a RangeError on an empty list, and a future caller's list can legitimately be empty.
   testWidgets('an empty list renders nothing instead of throwing',
       (tester) async {
     await tester.pumpWidget(_wrap(CustomPicker(const [], (_) {})));

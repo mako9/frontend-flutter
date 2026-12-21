@@ -11,9 +11,13 @@ typedef PickerIndexCallback = void Function(int index);
 /// the selection re-seeds when the value changes — the base class already took a key and dropped it, which is
 /// why the editor's pickers have one.
 ///
-/// A list with nothing in it, or an index outside it, renders nothing instead of throwing. Both were live
-/// crashes before: `DropdownButton(value: _values[_selectedIndex])` raises a `RangeError` on an empty list,
-/// which `item_edit_screen.dart` can hand it when the owner is in no community.
+/// A list with nothing in it, or an index outside it, renders nothing instead of throwing.
+///
+/// `DropdownButton(value: _values[_selectedIndex])` raises a `RangeError` on an empty list, so the guard is
+/// cheap insurance for the next caller — though it is worth recording that it was not a live bug: the one call
+/// site in `item_edit_screen.dart` builds its picker only when the community page is non-empty. The thing that
+/// *was* missing is [initialIndex]: without it the picker could not display the value it was handed, which an
+/// editor that seeds rows from an item cannot do without.
 class CustomPicker extends StatelessWidget {
   late final List<String> _values;
   late final PickerIndexCallback _onSelect;

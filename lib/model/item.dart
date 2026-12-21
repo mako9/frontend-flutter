@@ -20,8 +20,10 @@ class Item implements ListableModel {
 
   /// When the item can be lent out, as the backend sent it. Empty means *no restriction*, not
   /// "never": `checkItemAvailability` only applies the interval check when the list is non-empty
-  /// (`ItemService.kt:485`), which is why an item created on a phone — where there is no availability editor
-  /// yet — is bookable for any date until its owner sets a window on the web.
+  /// (`ItemService.kt:485`), so an item with no windows is bookable for any date. `widget/item/availability_editor.dart`
+  /// is where the windows are composed, and its hint says out loud that empty means "any day" — which makes it
+  /// a choice from now on. Every item that predates the editor is unrestricted without anyone having chosen
+  /// it, and no client can tell the two apart from the payload.
   ///
   /// Never null, and always sent back the way it arrived: `PATCH /api/user/item/{uuid}` replaces the column
   /// from the request body, so windows the app does not display are still windows it must not lose.
